@@ -1,0 +1,21 @@
+services:
+  nginx:
+    image: nginx:stable-alpine3.23-perl
+    ports:
+      - 8080:80
+    networks:
+      - inner_network
+    restart: always
+    volumes:
+      - ./conf.d:/etc/nginx/conf.d
+      - ./static:/usr/share/nginx/html
+  mini-server:
+    image: mini-server
+    build: .
+    networks:
+      - inner_network
+    restart: always
+
+networks:
+  inner_network:
+    driver: bridge
